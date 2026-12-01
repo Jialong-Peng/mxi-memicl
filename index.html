@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MXI-MemICL · Memory-guided robot manipulation</title>
+  <meta name="description" content="MXI-MemICL turns demonstrations and completed interactions into retrievable memory for in-context robot manipulation, without parameter updates at deployment.">
+  <meta name="theme-color" content="#fafbfa">
+  <meta property="og:title" content="MXI-MemICL: Towards In-Context Robot Manipulation through Self-Retrieved Interaction Memory">
+  <meta property="og:description" content="Remember interactions. Retrieve experience. Guide the next action. A memory-guided framework for vision–language–action models.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jialong-peng.github.io/mxi-memicl/">
+  <meta property="og:image" content="https://jialong-peng.github.io/mxi-memicl/assets/execution.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jialong-peng.github.io/mxi-memicl/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="MXI-MemICL home">MXI<span>/</span><small>Research</small></a>
+    <div class="header-links"><a href="https://arxiv.org/abs/2611.32564">arXiv:2611.32564</a><button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span aria-hidden="true">◐</span></button></div>
+  </header>
+  <nav class="contents" aria-label="On this page">
+    <p>In this article</p>
+    <a href="#overview" aria-current="location">Overview</a>
+    <a href="#memory">Interaction memory</a>
+    <a href="#retrieval">Retrieve &amp; act</a>
+    <a href="#execution">In-context execution</a>
+    <a href="#results">Results</a>
+    <a href="#ablations">Ablations</a>
+    <a href="#citation">Reference</a>
+  </nav>
+  <main id="main">
+    <article id="top">
+      <section class="hero" id="overview" aria-labelledby="paper-title">
+        <div class="eyebrow"><span>Robot learning · In-context adaptation</span><time datetime="2026-11-24">November 2026</time></div>
+        <h1 id="paper-title">MXI-MemICL<span>Towards In-Context Robot Manipulation through Self-Retrieved Interaction Memory</span></h1>
+        <p class="hero-intro">Remember interactions. Retrieve experience.<br> <em>Guide the next action.</em></p>
+        <div class="authors">
+          <span>Jialong Peng<sup>1,2</sup></span><span>Shihao Zhou<sup>1</sup></span><span>Feng Yan<sup>1</sup></span><span>Wen Xiao<sup>1</sup></span><span>Haozheng Wang<sup>1</sup></span><span>Wenqi Ren<sup>2</sup></span><span>Wenyuan Sheng<sup>1</sup></span><span>Jian Qiao<sup>1</sup></span><span>Jiaxu Miao<sup>2,*</sup></span><span>Lin Ma<sup>1,*</sup></span><span>Chao Yang<sup>1</sup></span>
+        </div>
+        <p class="affiliations"><span><sup>1</sup> 1011.ai</span><span><sup>2</sup> Sun Yat-sen University</span><span class="corresponding">* Corresponding authors</span></p>
+        <div class="resources"><a class="button primary" href="https://arxiv.org/pdf/2611.32564">Read the paper</a><a class="button" href="https://arxiv.org/abs/2611.32564">arXiv</a><a class="button" href="#citation">BibTeX</a><span class="resource-status">Code <span>Coming soon</span></span></div>
+        <figure class="hero-figure">
+          <a class="figure-link" href="assets/execution.webp" target="_blank" rel="noopener" aria-label="Open full-resolution demonstration-guided execution figure"><img src="assets/execution.webp" width="2400" height="996" alt="Bottle manipulation: a human demonstration, MXI-MemICL with that demonstration, and MXI-MemICL without it, with corresponding trajectory illustrations." fetchpriority="high"></a>
+          <figcaption>A demonstration becomes experience the robot can retrieve during execution. <span>Frames and trajectory illustrations from the paper. Select any figure to view it at full resolution.</span></figcaption>
+        </figure>
+        <div class="takeaway"><p class="small-label">The idea</p><p>Give a VLA model a memory of <em>what it did</em> and <em>what changed</em>—then retrieve the experience relevant to its next step.</p></div>
+        <div class="prose abstract"><h2>From one demonstration to reusable experience</h2><p>In-context learning offers robots a way to adapt from a demonstration without updating model parameters at deployment. MXI-MemICL treats demonstrations and completed interactions as retrievable memory, bringing experience into vision–language–action models without additional large-scale pretraining or specialized annotations.</p><p>A visual–action causal encoder records actions together with their observed effects. An intention predictor anticipates the next stage, helping the robot retrieve relevant experience. Experience-token prefixes and gated cross-attention then guide action generation.</p></div>
+      </section>
+
+      <section id="memory" class="article-section" aria-labelledby="memory-title">
+        <p class="small-label">Interaction memory</p><h2 id="memory-title">Remember what happened,<br> not just what was seen.</h2>
+        <div class="prose"><p>The visual–action causal encoder combines executed controls with observations before and after execution. Each completed interaction becomes a key–memory pair: a searchable record of an action and its observed effect.</p><p>The latest execution records supply short-term context. Earlier interactions and the supplied demonstration form the long-term retrieval candidates. Demonstration memory remains read-only while the robot adds completed interactions from its own execution.</p></div>
+        <figure><a class="figure-link" href="assets/method.webp" target="_blank" rel="noopener" aria-label="Open full-resolution method diagram"><img src="assets/method.webp" width="2400" height="1008" alt="MXI-MemICL architecture: observations and language form a gated query; a causal encoder writes interaction memory; retrieved experience enters the language backbone through token prefixes and gated cross-attention; an action expert generates controls and an intention predictor anticipates the next stage." loading="lazy"></a><figcaption>The memory loop connects interaction encoding, intention-guided retrieval, and experience-conditioned action generation.</figcaption></figure>
+      </section>
+
+      <section id="retrieval" class="article-section" aria-labelledby="retrieval-title">
+        <p class="small-label">Retrieve &amp; act</p><h2 id="retrieval-title">Let the next intention<br> guide the search.</h2>
+        <div class="mechanism">
+          <div><h3>Anticipate the stage</h3><p>A learned gate combines the current stage embedding with the intent predicted at the preceding decision. The query reflects both the current observation and anticipated progress.</p></div>
+          <div><h3>Retrieve useful experience</h3><p>Soft retrieval slots read complementary records from long-term memory. Retrieved experience is fused with recent execution context into experience tokens.</p></div>
+          <div><h3>Condition the action</h3><p>The tokens enter as prefixes and through gated cross-attention. The action expert generates the next action chunk, while the intention predictor prepares the next query.</p></div>
+        </div>
+        <figure><a class="figure-link" href="assets/attention.webp" target="_blank" rel="noopener" aria-label="Open full-resolution attention visualization"><img src="assets/attention.webp" width="2400" height="1285" alt="Attention visualizations from the paper compare the base policy and MXI-MemICL across manipulation scenes." loading="lazy"></a><figcaption>Attention visualizations provide a qualitative view of experience-conditioned execution. See the paper for the visualization setup.</figcaption></figure>
+      </section>
+
+      <section id="execution" class="article-section" aria-labelledby="execution-title">
+        <p class="small-label">In-context execution</p><h2 id="execution-title">One successful demonstration.<br> No deployment-time updates.</h2>
+        <div class="prose"><p>The same memory interface supports execution with or without a demonstration. When a demonstration is available, its completed interactions are encoded before the target execution and become additional retrieval candidates. The target robot run maintains its own execution state and queries the shared experience as it proceeds.</p><p>On the ARX X5 bimanual platform, the paper evaluates battery insertion, block induction, clothes folding, bottle-cap twisting, and water pouring. Demonstrations improve the mean success rate on both seen tasks and unseen evaluation conditions.</p></div>
+        <div class="demo-gains"><div><span>Seen tasks</span><strong>69.0<span> → </span>74.0<small>%</small></strong><p>+5.0 percentage points with a demonstration</p></div><div><span>Unseen tasks</span><strong>25.0<span> → </span>41.7<small>%</small></strong><p>+16.7 percentage points with a demonstration</p></div></div>
+        <figure><a class="figure-link" href="assets/real-results.webp" target="_blank" rel="noopener" aria-label="Open full-resolution real-robot results"><img src="assets/real-results.webp" width="2400" height="711" alt="Per-task real-robot success rates compare the base policy, MXI-MemICL without a demonstration, and MXI-MemICL with one successful demonstration, on seen and unseen tasks." loading="lazy"></a><figcaption>Real-robot in-context learning. The paper reports 20 evaluation trials per task, with randomized initial object positions.</figcaption></figure>
+      </section>
+
+      <section id="results" class="article-section" aria-labelledby="results-title">
+        <p class="small-label">Results</p><h2 id="results-title">Experience improves execution.</h2><p class="section-intro">Success rates from the paper’s main result tables, compared with the π<sub>0.5</sub> baseline.</p>
+        <div class="legend"><span><i class="baseline"></i>π<sub>0.5</sub></span><span><i class="ours"></i>MXI-MemICL</span></div>
+        <div class="benchmark-list">
+          <div class="benchmark"><div class="benchmark-heading"><div><h3>RoboCasa365</h3><p>5 tasks · 50 rollouts per task per run</p></div><strong>+8.2 <span>pp</span></strong></div><div class="bar-row"><span>π<sub>0.5</sub></span><div class="track"><div class="bar baseline" style="--value:70.4%"></div></div><b>70.4%</b></div><div class="bar-row"><span>MXI-MemICL</span><div class="track"><div class="bar ours" style="--value:78.6%"></div></div><b>78.6%</b></div></div>
+          <div class="benchmark"><div class="benchmark-heading"><div><h3>RoboTwin 2.0 · Hard</h3><p>10 tasks · 100 rollouts per task</p></div><strong>+14.4 <span>pp</span></strong></div><div class="bar-row"><span>π<sub>0.5</sub></span><div class="track"><div class="bar baseline" style="--value:37.5%"></div></div><b>37.5%</b></div><div class="bar-row"><span>MXI-MemICL</span><div class="track"><div class="bar ours" style="--value:51.9%"></div></div><b>51.9%</b></div></div>
+          <div class="benchmark"><div class="benchmark-heading"><div><h3>Real-robot manipulation</h3><p>5 tasks · ARX X5 · without a test-time demonstration</p></div><strong>+9.0 <span>pp</span></strong></div><div class="bar-row"><span>π<sub>0.5</sub></span><div class="track"><div class="bar baseline" style="--value:60%"></div></div><b>60.0%</b></div><div class="bar-row"><span>MXI-MemICL</span><div class="track"><div class="bar ours" style="--value:69%"></div></div><b>69.0%</b></div></div>
+        </div>
+        <p class="result-note">pp = percentage points. Simulation means cover the task subsets in the main tables, not the full benchmark suites. The supplementary material includes additional tasks and evaluation details.</p>
+      </section>
+
+      <section id="ablations" class="article-section" aria-labelledby="ablations-title">
+        <p class="small-label">Ablations</p><h2 id="ablations-title">Recent context and retrieved history<br> work together.</h2><p class="section-intro">On the five-task RoboCasa365 evaluation, combining memory timescales and both experience-injection routes gives the strongest result.</p>
+        <div class="ablation-tables">
+          <table><caption>Memory timescales</caption><thead><tr><th scope="col">Configuration</th><th scope="col">Mean SR</th></tr></thead><tbody><tr><th scope="row">π<sub>0.5</sub> baseline</th><td>70.4%</td></tr><tr><th scope="row">Short-term only</th><td>74.4%</td></tr><tr><th scope="row">Long-term only</th><td>72.8%</td></tr><tr class="best"><th scope="row">Short-term + long-term</th><td>78.6%</td></tr></tbody></table>
+          <table><caption>Experience injection</caption><thead><tr><th scope="col">Configuration</th><th scope="col">Mean SR</th></tr></thead><tbody><tr><th scope="row">π<sub>0.5</sub> baseline</th><td>70.4%</td></tr><tr><th scope="row">Token prefixes only</th><td>75.2%</td></tr><tr><th scope="row">Gated cross-attention only</th><td>74.8%</td></tr><tr class="best"><th scope="row">Both routes</th><td>78.6%</td></tr></tbody></table>
+        </div>
+      </section>
+
+      <section id="citation" class="article-section citation-section" aria-labelledby="citation-title">
+        <p class="small-label">Reference</p><h2 id="citation-title">Build on this work.</h2><p class="section-intro">If MXI-MemICL is useful for your research, please cite our paper.</p>
+        <div class="citation-toolbar"><span>BibTeX</span><div><a href="citation.bib" download>Download .bib</a><button id="copy-citation" type="button">Copy citation</button></div></div>
+        <pre><code id="bibtex">@misc{peng2026mximemicl,
+  title={MXI-MemICL: Towards In-Context Robot Manipulation
+         through Self-Retrieved Interaction Memory},
+  author={Jialong Peng and Shihao Zhou and Feng Yan and Wen Xiao
+          and Haozheng Wang and Wenqi Ren and Wenyuan Sheng
+          and Jian Qiao and Jiaxu Miao and Lin Ma and Chao Yang},
+  year={2026},
+  eprint={2611.32564},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2611.32564}
+}</code></pre><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      </section>
+      <footer><div class="footer-brand">MXI-MemICL<span>1011.ai · Sun Yat-sen University</span></div><p>Research and figures from <a href="https://arxiv.org/abs/2611.32564">the paper</a>.<br> Page design inspired by <a href="https://mxiteam.github.io/roboicl/">MXI-RoboICL</a>. <a href="https://github.com/Jialong-Peng/mxi-memicl">Website source</a>.</p><a href="#top">Back to top</a></footer>
+    </article>
+  </main>
+</body>
+</html>
