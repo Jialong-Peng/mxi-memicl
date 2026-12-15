@@ -47,3 +47,26 @@ copyButton.addEventListener('click', async () => {
     status.textContent = 'Copy is unavailable in this browser. Select the citation text or download the .bib file.';
   }
 });
+
+const pageViewsContainer = document.querySelector('#vercount_container_page_pv');
+const pageViewsValue = document.querySelector('#vercount_value_page_pv');
+if (pageViewsContainer && pageViewsValue) {
+  const formatPageViews = () => {
+    const raw = pageViewsValue.textContent.trim();
+    if (!/^\d+$/.test(raw)) return;
+    const count = Number(raw);
+    if (count <= 0) {
+      pageViewsContainer.hidden = true;
+      return;
+    }
+    pageViewsContainer.hidden = false;
+    const formatted = count.toLocaleString('en-US');
+    if (formatted !== raw) pageViewsValue.textContent = formatted;
+  };
+  new MutationObserver(formatPageViews).observe(pageViewsValue, {
+    childList: true,
+    characterData: true,
+    subtree: true,
+  });
+  formatPageViews();
+}

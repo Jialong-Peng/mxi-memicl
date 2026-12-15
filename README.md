@@ -11,13 +11,13 @@ This repository contains the website, not the research implementation. Research 
 
 Run `python3 -m http.server 8080` in this folder and visit http://localhost:8080.
 
-The site is static HTML, CSS, and JavaScript, with no build step or external runtime dependencies. GitHub Pages serves the root of the `main` branch.
+The site is static HTML, CSS, and JavaScript with no build step. Page views are tracked in the footer via [Vercount](https://vercount.one/) and hidden automatically if the counter service is unavailable. GitHub Pages serves the root of the `main` branch.
 
 ## Editing
 
-- `index.html`: paper metadata, narrative, result values, and citation.
+- `index.html`: paper metadata, narrative, result values, citation, and footer view counter.
 - `styles.css`: responsive layouts and light/dark themes.
-- `script.js`: section navigation, theme preference, and citation copy.
+- `script.js`: section navigation, theme preference, citation copy, and view count formatting.
 - `assets/`: web-resolution exports of the paper's figures. Keep scientific content unchanged when replacing exports.
 - `citation.bib`: downloadable citation; keep synchronized with the citation in `index.html`.
 
